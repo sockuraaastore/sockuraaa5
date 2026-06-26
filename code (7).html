@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>sockuraaa - فروشگاه جوراب</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#080810;--s1:#10101e;--s2:#181830;--s3:#222244;--accent:#ff6b35;--accent2:#ff8855;--accent-l:rgba(255,107,53,.1);--text:#eee;--muted:#7777a0;--border:#252545;--ok:#4ade80;--warn:#fbbf24;--err:#ef4444;--r:14px;--r-sm:10px}
+html,body{font-family:'Vazirmatn',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.8;font-size:15px}
+input,textarea,select,button{font-family:inherit;font-size:inherit}img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+.header{background:rgba(16,16,30,.95);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100;backdrop-filter:blur(10px)}
+.header-row{display:flex;align-items:center;gap:12px;padding:12px 0;flex-wrap:wrap}
+.logo{font-size:1.3rem;font-weight:900;color:var(--accent);cursor:pointer;white-space:nowrap}
+.search-wrap{flex:1;min-width:180px;position:relative}
+.search-wrap input{width:100%;padding:10px 42px 10px 14px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r);color:var(--text);outline:none}
+.search-wrap input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-l)}
+.search-wrap button{position:absolute;left:4px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--muted);cursor:pointer;padding:8px;font-size:1rem}
+.h-actions{display:flex;align-items:center;gap:6px}
+.ib{position:relative;background:var(--s2);border:1px solid var(--border);color:var(--text);width:40px;height:40px;border-radius:var(--r-sm);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;transition:.2s}
+.ib:hover{border-color:var(--accent);color:var(--accent)}
+.badge{position:absolute;top:-5px;left:-5px;background:var(--accent);color:#fff;font-size:.65rem;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center}
+.nav-row{display:flex;gap:4px;overflow-x:auto;padding:4px 0}
+.nl{padding:6px 14px;border-radius:var(--r-sm);color:var(--muted);font-size:.82rem;white-space:nowrap;cursor:pointer;border:1px solid transparent;transition:.2s}
+.nl:hover,.nl.on{color:var(--accent);background:var(--accent-l)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 22px;border-radius:var(--r-sm);font-weight:600;cursor:pointer;transition:.2s;border:none;font-size:.88rem;white-space:nowrap}
+.btn:hover{transform:translateY(-1px)}.btn-p{background:var(--accent);color:#fff}.btn-p:hover{background:var(--accent2);box-shadow:0 4px 16px rgba(255,107,53,.25)}
+.btn-s{background:var(--s2);color:var(--text);border:1px solid var(--border)}.btn-s:hover{border-color:var(--accent)}
+.btn-d{background:var(--err);color:#fff}.btn-sm{padding:6px 14px;font-size:.8rem}.btn-blk{width:100%}
+.fg{margin-bottom:14px}.fg label{display:block;margin-bottom:5px;font-size:.83rem;color:var(--muted);font-weight:500}
+.fi{width:100%;padding:11px 14px;background:var(--s2);border:1px solid var(--border);border-radius:var(--r-sm);color:var(--text);outline:none;transition:.2s}
+.fi:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-l)}textarea.fi{min-height:90px;resize:vertical}select.fi{cursor:pointer}
+.fr{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:.2s}.card:hover{border-color:var(--s3);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.3)}
+.card-img{width:100%;aspect-ratio:1;object-fit:cover;background:var(--s2)}.card-body{padding:14px}
+.card-title{font-weight:600;font-size:.92rem;margin-bottom:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-price{color:var(--accent);font-weight:700;font-size:1rem}.card-price::after{content:' تومان';font-size:.72rem;font-weight:400;color:var(--muted)}
+.pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:14px}
+.cat-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:22px 14px;text-align:center;cursor:pointer;transition:.2s}
+.cat-card:hover{border-color:var(--accent);background:var(--accent-l);transform:translateY(-3px)}
+.cat-icon{font-size:2.2rem;margin-bottom:8px}.cat-name{font-weight:600;font-size:.88rem}
+.section{padding:28px 0}.section-title{font-size:1.2rem;font-weight:800;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.section-title::before{content:'';width:4px;height:22px;background:var(--accent);border-radius:2px}
+.pd-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.gallery{border-radius:var(--r);overflow:hidden;background:var(--s1);border:1px solid var(--border)}
+.gallery-main{width:100%;aspect-ratio:1;object-fit:cover;background:var(--s2);cursor:pointer;transition:.3s}.gallery-main:hover{opacity:.9}
+.gallery-thumbs{display:flex;gap:6px;padding:8px;overflow-x:auto;background:var(--s2)}
+.gallery-thumb{width:64px;height:64px;object-fit:cover;border-radius:8px;cursor:pointer;border:2px solid transparent;transition:.2s;flex-shrink:0;opacity:.6}
+.gallery-thumb:hover{opacity:1}.gallery-thumb.active{border-color:var(--accent);opacity:1}
+.pd-info h1{font-size:1.4rem;font-weight:800;margin-bottom:10px}
+.pd-info .price{font-size:1.5rem;font-weight:800;color:var(--accent);margin:14px 0}.pd-info .price::after{content:' تومان';font-size:.85rem;font-weight:400;color:var(--muted)}
+.stbl{width:100%;border-collapse:collapse;margin:14px 0}.stbl tr{border-bottom:1px solid var(--border)}.stbl td{padding:9px 8px;font-size:.83rem}.stbl td:first-child{color:var(--muted);width:40%}
+.multi-img-upload{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:10px}
+.img-thumb-wrap{position:relative;width:100px;height:100px;border-radius:var(--r-sm);overflow:hidden;border:1px solid var(--border)}
+.img-thumb-wrap img{width:100%;height:100%;object-fit:cover}
+.img-thumb-rm{position:absolute;top:4px;left:4px;background:var(--err);color:#fff;border:none;width:22px;height:22px;border-radius:50%;cursor:pointer;font-size:.75rem;display:flex;align-items:center;justify-content:center;z-index:2}
+.img-add-btn{width:100px;height:100px;border:2px dashed var(--border);border-radius:var(--r-sm);display:flex;align-items:center;justify-content:center;cursor:pointer;flex-direction:column;gap:4px;color:var(--muted);font-size:.75rem;transition:.2s;position:relative}
+.img-add-btn:hover{border-color:var(--accent);color:var(--accent)}.img-add-btn input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.ci{display:flex;gap:14px;align-items:center;padding:14px;background:var(--s1);border:1px solid var(--border);border-radius:var(--r);margin-bottom:10px;flex-wrap:wrap}
+.ci img{width:72px;height:72px;object-fit:cover;border-radius:var(--r-sm)}.ci-info{flex:1;min-width:120px}.ci-name{font-weight:600;font-size:.9rem}.ci-price{color:var(--accent);font-weight:700;font-size:.85rem}
+.qc{display:flex;align-items:center;gap:7px}
+.qb{width:30px;height:30px;border-radius:8px;background:var(--s2);border:1px solid var(--border);color:var(--text);cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center}.qb:hover{border-color:var(--accent)}
+.chk-sum{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:22px}
+.chk-row{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:.88rem}
+.chk-total{font-size:1.15rem;font-weight:800;color:var(--accent)}
+.bank-card{background:linear-gradient(135deg,#1a1a3e,#2d1b69);border-radius:var(--r);padding:26px;margin:18px 0;position:relative;overflow:hidden}
+.bank-card::before{content:'';position:absolute;top:-50%;right:-50%;width:100%;height:200%;background:radial-gradient(circle,rgba(255,255,255,.04),transparent);transform:rotate(45deg)}
+.bank-cn{font-size:1.25rem;letter-spacing:2px;font-weight:600;text-align:center;margin:18px 0;direction:ltr;font-family:'Courier New',monospace}
+.bank-cl{font-size:.72rem;color:rgba(255,255,255,.55);margin-bottom:3px}
+.cmt{background:var(--s1);border:1px solid var(--border);border-radius:var(--r-sm);padding:13px;margin-bottom:9px}
+.cmt-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.cmt-user{font-weight:600;font-size:.83rem}.cmt-date{font-size:.72rem;color:var(--muted)}.cmt-text{font-size:.88rem;color:var(--muted);line-height:1.8}
+.cmt.ft{border-color:var(--accent);background:var(--accent-l)}.cmt.ft::before{content:'⭐ نظر برگزیده';display:block;font-size:.72rem;color:var(--accent);margin-bottom:5px;font-weight:600}
+.adm-layout{display:grid;grid-template-columns:230px 1fr;gap:20px;min-height:calc(100vh - 80px)}
+.adm-side{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:14px;position:sticky;top:80px;align-self:start}
+.adm-mi{display:flex;align-items:center;gap:9px;padding:11px 13px;border-radius:var(--r-sm);cursor:pointer;color:var(--muted);font-size:.88rem;margin-bottom:3px;transition:.2s}
+.adm-mi:hover,.adm-mi.on{background:var(--accent-l);color:var(--accent)}
+.stats-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-bottom:22px}
+.stat-c{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px;text-align:center}
+.stat-n{font-size:1.8rem;font-weight:800;color:var(--accent)}.stat-l{font-size:.78rem;color:var(--muted);margin-top:3px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{padding:11px;text-align:right;border-bottom:1px solid var(--border);font-size:.83rem}th{color:var(--muted);font-weight:600;font-size:.78rem;background:var(--s2)}
+.status{padding:3px 11px;border-radius:20px;font-size:.72rem;font-weight:600;display:inline-block}
+.s-pend{background:rgba(251,191,36,.12);color:var(--warn)}.s-conf{background:rgba(74,222,128,.12);color:var(--ok)}
+.s-rej{background:rgba(239,68,68,.12);color:var(--err)}.s-ship{background:rgba(96,165,250,.12);color:#60a5fa}.s-del{background:rgba(74,222,128,.12);color:var(--ok)}
+.tc{position:fixed;top:18px;left:18px;z-index:9999;display:flex;flex-direction:column;gap:8px}
+.toast{padding:13px 18px;border-radius:var(--r-sm);color:#fff;font-size:.83rem;font-weight:500;min-width:250px;box-shadow:0 8px 28px rgba(0,0,0,.3);animation:slIn .4s ease}
+.toast-success{background:#166534}.toast-error{background:#991b1b}.toast-info{background:#1e40af}
+@keyframes slIn{from{transform:translateX(-100%);opacity:0}to{transform:translateX(0);opacity:1}}
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.55);backdrop-filter:blur(4px);z-index:200;display:none;align-items:center;justify-content:center;padding:20px}
+.mo.show{display:flex}.modal{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:26px;max-width:500px;width:100%;max-height:90vh;overflow-y:auto;animation:mi .3s ease}
+@keyframes mi{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+.auth-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(ellipse at 30% 20%,rgba(255,107,53,.07),transparent 55%),radial-gradient(ellipse at 70% 80%,rgba(100,50,200,.05),transparent 55%),var(--bg)}
+.auth-box{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:36px;max-width:400px;width:100%;box-shadow:0 8px 32px rgba(0,0,0,.3)}
+.footer{background:var(--s1);border-top:1px solid var(--border);padding:28px 0;margin-top:44px}
+.footer-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:22px}
+.footer-t{font-weight:700;margin-bottom:10px;font-size:.92rem}.footer-l{display:block;color:var(--muted);font-size:.83rem;padding:2px 0}
+.chat-msgs{max-height:380px;overflow-y:auto;padding:14px;background:var(--s2);border-radius:var(--r-sm);margin-bottom:10px}
+.chat-m{max-width:78%;padding:9px 13px;border-radius:var(--r-sm);margin-bottom:7px;font-size:.83rem;line-height:1.7}
+.chat-m.user{background:var(--accent);color:#fff;margin-left:auto;border-bottom-left-radius:4px}
+.chat-m.admin{background:var(--s3);margin-right:auto;border-bottom-right-radius:4px}.chat-m .mt{font-size:.68rem;opacity:.65;margin-top:3px;display:block}
+.img-up{border:2px dashed var(--border);border-radius:var(--r);padding:22px;text-align:center;cursor:pointer;position:relative;overflow:hidden;transition:.2s}
+.img-up:hover{border-color:var(--accent)}.img-up.has-img{padding:0;border-style:solid}.img-up.has-img img{width:100%;aspect-ratio:1;object-fit:cover}
+.img-up input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer}
+.banner-card{background:var(--s1);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;cursor:pointer;transition:.2s}
+.banner-card:hover{border-color:var(--accent);transform:translateY(-3px)}.banner-card img{width:100%;aspect-ratio:2.2;object-fit:cover}.banner-card .bc-body{padding:12px 16px}
+.msg-box{background:var(--s2);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px;margin-bottom:10px}
+.msg-label{font-size:.72rem;color:var(--accent);margin-bottom:4px;font-weight:600}
+.ph{width:100%;aspect-ratio:1;background:linear-gradient(135deg,var(--s2),var(--s3));display:flex;align-items:center;justify-content:center;font-size:2.8rem;color:var(--muted)}
+.empty{text-align:center;padding:44px 20px;color:var(--muted)}.empty .ic{font-size:2.8rem;margin-bottom:10px;opacity:.5}
+.prof-h{display:flex;gap:18px;align-items:center;background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:22px;margin-bottom:22px}
+.prof-av{width:64px;height:64px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;color:#fff}
+.fade-in{animation:fadeIn .45s ease}@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.9);z-index:300;display:none;align-items:center;justify-content:center;padding:20px}
+.lightbox.show{display:flex}.lightbox img{max-width:90%;max-height:90vh;object-fit:contain;border-radius:var(--r)}
+.lightbox-close{position:absolute;top:20px;left:20px;background:var(--s2);border:1px solid var(--border);color:var(--text);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center;z-index:301}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:var(--s2);border:1px solid var(--border);color:var(--text);width:44px;height:44px;border-radius:50%;cursor:pointer;font-size:1.3rem;display:flex;align-items:center;justify-content:center}
+.lb-prev{left:20px}.lb-next{right:20px}
+.load-box{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.spinner{width:40px;height:40px;border:3px solid var(--s3);border-top:3px solid var(--accent);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:768px){.pd-wrap{grid-template-columns:1fr}.adm-layout{grid-template-columns:1fr}.adm-side{position:static}.fr{grid-template-columns:1fr}.pg{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.cg{grid-template-columns:repeat(auto-fill,minmax(105px,1fr))}.bank-cn{font-size:.95rem;letter-spacing:1px}.gallery-thumb{width:48px;height:48px}}
+</style>
+</head>
+<body>
+<div id="loading" class="load-box"><div class="spinner"></div><div style="color:var(--muted);font-size:.85rem">در حال بارگذاری...</div></div>
+<div id="app"></div>
+<div id="toast-box" class="tc"></div>
+<div id="modal-box" class="mo" onclick="if(event.target===this)this.classList.remove('show')"></div>
+<div id="lightbox" class="lightbox" onclick="if(event.target===this)closeLB()">
+<button class="lightbox-close" onclick="closeLB()">✕</button>
+<button class="lb-nav lb-prev" onclick="lbNav(-1)">›</button>
+<button class="lb-nav lb-next" onclick="lbNav(1)">‹</button>
+<img id="lb-img" src=""></div>
+
+<script>
+/* ═══════════════════════════════════════════════════════
+   تنظیمات
+   ═══════════════════════════════════════════════════════ */
+var API_URL = 'api.php';
+var ADMIN_CODE = '13911400';
+var CARD_NUMBER = '1528-4709-7014-6037';
+var CARD_OWNER = 'نسترن محمدیان خلیفه کندی';
+
+/* ═══════════════════════════════════════════════════════
+   کمکی‌ها
+   ═══════════════════════════════════════════════════════ */
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).substr(2,5) }
+function fmt(n){ return Number(n).toLocaleString('fa-IR') }
+function now(){ return new Date().toLocaleString('fa-IR') }
+function toast(m,t){
+  t=t||'info'; var b=document.getElementById('toast-box'), e=document.createElement('div');
+  e.className='toast toast-'+t; e.textContent=m; b.appendChild(e);
+  setTimeout(function(){e.style.opacity='0';e.style.transform='translateX(-100%)';e.style.transition='.4s';
+  setTimeout(function(){e.remove()},400)},3500);
+}
+function openModal(h){var m=document.getElementById('modal-box');m.innerHTML='<div class="modal">'+h+'</div>';m.classList.add('show')}
+function closeModal(){document.getElementById('modal-box').classList.remove('show')}
+function cartCount(){var c=0;S.cart.forEach(function(i){c+=i.qty});return c}
+function nav(v,d){S.view=v||'home';S.vd=d||null;render();window.scrollTo(0,0)}
+function getPImgs(p){if(p.images&&p.images.length)return p.images;if(p.image)return[p.image];return[]}
+function getFirstImg(p){var i=getPImgs(p);return i.length?i[0]:''}
+function resizeImg(file){return new Promise(function(r){var rd=new FileReader();rd.onload=function(e){var img=new Image;img.onload=function(){var c=document.createElement('canvas'),M=1200,w=img.width,h=img.height;if(w>M||h>M){if(w>h){h=Math.round(h*M/w);w=M}else{w=Math.round(w*M/h);h=M}}c.width=w;c.height=h;c.getContext('2d').drawImage(img,0,0,w,h);r(c.toDataURL('image/jpeg',0.9))};img.src=e.target.result};rd.readAsDataURL(file)})}
+var lbImgs=[],lbIdx=0;
+function openLB(imgs,idx){lbImgs=imgs;lbIdx=idx;document.getElementById('lb-img').src=imgs[idx];document.getElementById('lightbox').classList.add('show')}
+function closeLB(){document.getElementById('lightbox').classList.remove('show')}
+function lbNav(d){lbIdx=(lbIdx+d+lbImgs.length)%lbImgs.length;document.getElementById('lb-img').src=lbImgs[lbIdx]}
+
+/* ═══════════════════════════════════════════════════════
+   دیتابیس محلی + سرور
+   ═══════════════════════════════════════════════════════ */
+var L = {
+  get: function(k){ try{return JSON.parse(localStorage.getItem('sk_'+k))}catch(e){return null} },
+  set: function(k,v){
+    localStorage.setItem('sk_'+k, JSON.stringify(v));
+    if(k!=='cart' && k!=='user'){
+      var d={}; d[k]=v;
+      fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({data:d})}).catch(function(){});
+    }
+  },
+  init: function(){
+    var defs={users:[],products:[],orders:[],comments:[],supports:[],banners:[],
+      categories:[{id:'c1',name:'جوراب ساق بلند',icon:'🧦'},{id:'c2',name:'جوراب ساق کوتاه',icon:'👟'},
+      {id:'c3',name:'جوراب ورزشی',icon:'⚽'},{id:'c4',name:'جوراب کالج',icon:'👞'},
+      {id:'c5',name:'جوراب بچه‌گانه',icon:'🧸'},{id:'c6',name:'جوراب مجلسی',icon:'✨'}]};
+    for(var k in defs) if(!this.get(k)) this.set(k, defs[k]);
+  }
+};
+
+function syncServer(){
+  return fetch(API_URL).then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(d){
+    if(d&&typeof d==='object'){
+      ['users','products','orders','comments','supports','banners','categories'].forEach(function(k){
+        if(d[k]!==undefined) localStorage.setItem('sk_'+k, JSON.stringify(d[k]));
+      });
+    }
+  }).catch(function(){});
+}
+
+/* ═══════════════════════════════════════════════════════
+   حالت برنامه
+   ═══════════════════════════════════════════════════════ */
+var S = {
+  user: L.get('user') || null,
+  view: 'auth',
+  vd: null,
+  cart: L.get('cart') || [],
+  sq: ''
+};
+
+/* ═══════════════════════════════════════════════════════
+   AUTH - قفل نام روی دستگاه
+   ═══════════════════════════════════════════════════════ */
+function renderAuth(){
+  var locked = localStorage.getItem('sk_device');
+
+  if(locked){
+    return '<div class="auth-wrap fade-in"><div class="auth-box">'+
+      '<div style="text-align:center;margin-bottom:20px">'+
+      '<div style="font-size:2.5rem">🧦</div>'+
+      '<div style="font-size:1.5rem;font-weight:800">sockuraaa</div>'+
+      '<div style="color:var(--muted);font-size:.83rem">فروشگاه آنلاین جوراب</div></div>'+
+      '<div style="background:var(--accent-l);border:1px solid var(--accent);border-radius:var(--r-sm);padding:18px;margin-bottom:20px;text-align:center">'+
+      '<div style="font-size:1.5rem;margin-bottom:6px">🔒</div>'+
+      '<div style="font-size:.88rem;color:var(--muted)">این دستگاه ثبت شده به نام</div>'+
+      '<div style="font-size:1.2rem;font-weight:800;color:var(--accent);margin-top:4px">'+locked+'</div></div>'+
+      '<button class="btn btn-p btn-blk" id="btn-login" style="padding:14px;font-size:.95rem">ورود</button>'+
+      '<p style="text-align:center;color:var(--muted);font-size:.78rem;margin-top:14px">امکان تغییر نام وجود ندارد</p>'+
+      '</div></div>';
+  }
+
+  return '<div class="auth-wrap fade-in"><div class="auth-box">'+
+    '<div style="text-align:center;margin-bottom:20px">'+
+    '<div style="font-size:2.5rem">🧦</div>'+
+    '<div style="font-size:1.5rem;font-weight:800">sockuraaa</div>'+
+    '<div style="color:var(--muted);font-size:.83rem">فروشگاه آنلاین جوراب</div></div>'+
+    '<div class="fg"><label>نام کاربری</label>'+
+    '<input type="text" class="fi" id="auth-name" placeholder="نام خود را وارد کنید"></div>'+
+    '<button class="btn btn-p btn-blk" id="btn-login" style="padding:14px;font-size:.95rem">ورود / ثبت‌نام</button>'+
+    '<div style="background:rgba(251,191,36,.08);border:1px solid rgba(251,191,36,.2);border-radius:var(--r-sm);padding:12px;margin-top:16px;text-align:center">'+
+    '<span style="font-size:.82rem;color:var(--warn)">⚠️ نام انتخابی روی این دستگاه دائمی و غیرقابل تغییر است</span></div>'+
+    '</div></div>';
+}
+
+function bindAuth(){
+  var btn=document.getElementById('btn-login');
+  var inp=document.getElementById('auth-name');
+  var locked=localStorage.getItem('sk_device');
+
+  if(inp) inp.onkeydown=function(e){if(e.key==='Enter') go()};
+  btn.onclick=go;
+
+  function go(){
+    var name;
+    if(locked){
+      name=locked;
+    } else {
+      name=inp.value.trim();
+      if(!name){toast('نام را وارد کنید','error');inp.focus();return}
+      if(name.length>30){toast('حداکثر ۳۰ کاراکتر','error');return}
+    }
+
+    btn.disabled=true; btn.textContent='صبر کنید...';
+
+    fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({action:'login',username:name})
+    }).then(function(r){return r.json()})
+    .then(function(d){
+      btn.disabled=false;
+      btn.textContent=locked?'ورود':'ورود / ثبت‌نام';
+      if(d.ok){
+        S.user=d.user;
+        localStorage.setItem('sk_user',JSON.stringify(d.user));
+        if(!locked) localStorage.setItem('sk_device',name);
+        var us=L.get('users')||[],f=false;
+        for(var i=0;i<us.length;i++){if(us[i].username===name){us[i]=d.user;f=true;break}}
+        if(!f) us.push(d.user);
+        localStorage.setItem('sk_users',JSON.stringify(us));
+        toast(d.isNew?'ثبت‌نام شدید!':'خوش آمدید '+name,'success');
+        nav('home');
+      } else {
+        toast(d.error||'خطا','error');
+      }
+    }).catch(function(){
+      btn.disabled=false;
+      btn.textContent=locked?'ورود':'ورود / ثبت‌نام';
+      var us=L.get('users')||[],found=null;
+      for(var i=0;i<us.length;i++){if(us[i].username===name){found=us[i];break}}
+      if(!found){
+        found={id:uid(),username:name,isAdmin:false,createdAt:now()};
+        us.push(found); L.set('users',us);
+      }
+      S.user=found;
+      localStorage.setItem('sk_user',JSON.stringify(found));
+      if(!locked) localStorage.setItem('sk_device',name);
+      toast('خوش آمدید '+name,'success');
+      nav('home');
+    });
+  }
+}
+
+/* ═══════════════════════════════════════════════════════
+   RENDER
+   ═══════════════════════════════════════════════════════ */
+function render(){
+  var app=document.getElementById('app');
+  if(S.view==='auth'){ app.innerHTML=renderAuth(); bindAuth(); return; }
+  var h=hdr()+'<div class="container">';
+  switch(S.view){
+    case'home':h+=pgHome();break;case'category':h+=pgCat();break;
+    case'product':h+=pgProd();break;case'cart':h+=pgCart();break;
+    case'checkout':h+=pgChk();break;case'profile':h+=pgProf();break;
+    case'orders':h+=pgOrd();break;case'search':h+=pgSearch();break;
+    case'support':h+=pgSup();break;case'banner-page':h+=pgBanPage();break;
+    case'admin':h+=admDash();break;case'admin-products':h+=admProds();break;
+    case'admin-add-product':h+=admAddP();break;case'admin-edit-product':h+=admEditP();break;
+    case'admin-categories':h+=admCats();break;case'admin-orders':h+=admOrds();break;
+    case'admin-order-detail':h+=admOrdD();break;case'admin-comments':h+=admCmts();break;
+    case'admin-support':h+=admSup();break;case'admin-support-conv':h+=admSupC();break;
+    case'admin-banners':h+=admBans();break;case'admin-add-banner':h+=admAddB();break;
+    case'admin-edit-banner':h+=admEditB();break;case'admin-users':h+=admUsrs();break;
+    default:h+=pgHome();
+  }
+  h+='</div>'+ftr();
+  app.innerHTML=h;
+  bindPage();
+}
+
+/* ═══════ هدر ═══════ */
+function hdr(){
+  var cats=L.get('categories')||[], isA=S.user&&S.user.isAdmin;
+  var nl='<div class="nl'+(S.view==='home'?' on':'')+'" data-nav="home">خانه</div>';
+  cats.forEach(function(c){nl+='<div class="nl'+(S.view==='category'&&S.vd===c.id?' on':'')+'" data-nav="cat" data-id="'+c.id+'">'+c.name+'</div>'});
+  return '<header class="header"><div class="container"><div class="header-row">'+
+    '<div class="logo" data-nav="home">sockuraaa 🧦</div>'+
+    '<div class="search-wrap"><input type="text" id="s-input" placeholder="جستجو..." value="'+S.sq+'"><button id="s-btn">🔍</button></div>'+
+    '<div class="h-actions">'+
+    '<div class="ib" data-nav="cart">🛒'+(cartCount()>0?'<span class="badge">'+cartCount()+'</span>':'')+'</div>'+
+    (isA?'<div class="ib" data-nav="admin">⚙️</div>':'')+
+    ((!isA&&S.user)?'<div class="ib" data-nav="admin-code">🔑</div>':'')+
+    '<div class="ib" data-nav="profile">👤</div>'+
+    '<div class="ib" data-nav="support">💬</div>'+
+    '<div class="ib" data-nav="logout">🚪</div>'+
+    '</div></div><div class="nav-row">'+nl+'</div></div></header>';
+}
+
+/* ═══════ فوتر ═══════ */
+function ftr(){
+  return '<footer class="footer"><div class="container"><div class="footer-g">'+
+    '<div><div class="footer-t">sockuraaa 🧦</div><p style="color:var(--muted);font-size:.83rem">بهترین فروشگاه جوراب</p></div>'+
+    '<div><div class="footer-t">لینک‌ها</div>'+
+    '<span class="footer-l" data-nav="home" style="cursor:pointer">خانه</span>'+
+    '<span class="footer-l" data-nav="cart" style="cursor:pointer">سبد</span></div>'+
+    '</div><div style="text-align:center;margin-top:20px;padding-top:14px;border-top:1px solid var(--border);color:var(--muted);font-size:.78rem">© 2025 sockuraaa</div></div></footer>';
+}
+
+/* ═══════ صفحات مشتری ═══════ */
+function pCard(p){
+  var fi=getFirstImg(p), img=fi?'<img src="'+fi+'" loading="lazy">':'<div class="ph">🧦</div>';
+  var stk='';
+  if(p.stock<=0) stk='<div style="color:var(--err);font-size:.72rem;margin-top:3px">ناموجود</div>';
+  else if(p.stock<=3) stk='<div style="color:var(--warn);font-size:.72rem;margin-top:3px">'+p.stock+' تا مانده</div>';
+  else stk='<div style="color:var(--ok);font-size:.72rem;margin-top:3px">موجود</div>';
+  var mi=getPImgs(p).length;
+  return '<div class="card" data-nav="product" data-id="'+p.id+'" style="cursor:pointer;position:relative">'+
+    (mi>1?'<div style="position:absolute;top:6px;left:6px;background:var(--s3);color:var(--muted);font-size:.65rem;padding:2px 6px;border-radius:6px">'+mi+' عکس</div>':'')+
+    '<div class="card-img">'+img+'</div><div class="card-body"><div class="card-title">'+p.name+'</div>'+
+    '<div class="card-price">'+fmt(p.price)+'</div>'+stk+'</div></div>';
+}
+
+function pgHome(){
+  var cats=L.get('categories')||[],products=L.get('products')||[],banners=L.get('banners')||[];
+  var latest=products.slice().reverse().slice(0,8);
+  var banH='',ab=[];
+  banners.forEach(function(b){if(b.active!==false)ab.push(b)});
+  if(ab.length){
+    banH='<div class="section"><div class="section-title">📢 بنرها</div><div class="cg">';
+    ab.forEach(function(b){
+      var img=b.image?'<img src="'+b.image+'">':'<div class="ph" style="aspect-ratio:2.2;font-size:1.5rem">📢</div>';
+      banH+='<div class="banner-card" data-nav="banner" data-id="'+b.id+'"><div style="aspect-ratio:2.2;overflow:hidden">'+img+'</div><div class="bc-body"><div style="font-weight:700">'+b.name+'</div></div></div>';
+    }); banH+='</div></div>';
+  }
+  var catH='';cats.forEach(function(c){catH+='<div class="cat-card" data-nav="cat" data-id="'+c.id+'"><div class="cat-icon">'+(c.icon||'🧦')+'</div><div class="cat-name">'+c.name+'</div></div>'});
+  var ph='';latest.forEach(function(p){ph+=pCard(p)});
+  return '<div class="section fade-in">'+
+    '<div style="background:linear-gradient(135deg,rgba(255,107,53,.1),rgba(100,50,200,.06));border:1px solid var(--border);border-radius:var(--r);padding:36px 24px;margin-bottom:28px;text-align:center">'+
+    '<h1 style="font-size:1.8rem;font-weight:900">به sockuraaa خوش آمدید 🧦</h1>'+
+    '<p style="color:var(--muted)">بهترین جوراب‌ها</p></div>'+
+    banH+'<div class="section-title">دسته‌بندی</div><div class="cg">'+
+    (catH||'<div class="empty"><p>دسته‌بندی نیست</p></div>')+'</div></div>'+
+    (latest.length?'<div class="section"><div class="section-title">جدیدترین‌ها</div><div class="pg">'+ph+'</div></div>':'');
+}
+
+function pgCat(){
+  var cid=S.vd,cats=L.get('categories')||[],cat=null;
+  cats.forEach(function(c){if(c.id===cid)cat=c});
+  if(!cat)return'<div class="empty"><p>یافت نشد</p></div>';
+  var prods=L.get('products')||[],f=[];
+  prods.forEach(function(p){if(p.category===cid)f.push(p)});
+  var ph='';f.forEach(function(p){ph+=pCard(p)});
+  return '<div class="section fade-in"><div class="section-title">'+(cat.icon||'🧦')+' '+cat.name+'</div>'+
+    (f.length?'<div class="pg">'+ph+'</div>':'<div class="empty"><p>محصولی نیست</p></div>')+'</div>';
+}
+
+function pgProd(){
+  var pid=S.vd,products=L.get('products')||[],p=null;
+  products.forEach(function(x){if(x.id===pid)p=x});
+  if(!p)return'<div class="empty"><p>یافت نشد</p></div>';
+  var cats=L.get('categories')||[],cat=null;
+  cats.forEach(function(c){if(c.id===p.category)cat=c});
+  var comments=L.get('comments')||[],myC=[];
+  comments.forEach(function(c){if(c.productId===pid&&c.approved)myC.push(c)});
+  var isAdmin=S.user&&S.user.isAdmin;
+  var imgs=getPImgs(p),mainImg=imgs.length?imgs[0]:'';
+  var galH='';
+  if(imgs.length){
+    galH='<div class="gallery"><img class="gallery-main" id="gal-main" src="'+mainImg+'" onclick="openLB('+JSON.stringify(imgs).replace(/"/g,'&quot;')+',0)">';
+    if(imgs.length>1){
+      galH+='<div class="gallery-thumbs">';
+      imgs.forEach(function(im,i){galH+='<img class="gallery-thumb'+(i===0?' active':'')+'" src="'+im+'" onclick="switchGal('+i+','+JSON.stringify(imgs).replace(/"/g,'&quot;')+')">';});
+      galH+='</div>';
+    } galH+='</div>';
+  } else galH='<div class="gallery"><div class="ph" style="aspect-ratio:1">🧦</div></div>';
+  var specH='';
+  if(p.specs&&p.specs.length){specH='<table class="stbl">';p.specs.forEach(function(s){specH+='<tr><td>'+s.key+'</td><td>'+s.value+'</td></tr>'});specH+='</table>'}
+  var stkH='';
+  if(p.stock<=0)stkH='<div style="color:var(--err);font-size:.88rem;margin-bottom:12px">❌ ناموجود</div>';
+  else if(p.stock<=3)stkH='<div style="color:var(--warn);font-size:.88rem;margin-bottom:12px">⚠️ '+p.stock+' تا مانده</div>';
+  else stkH='<div style="color:var(--ok);font-size:.88rem;margin-bottom:12px">✅ موجود ('+p.stock+')</div>';
+  var cmtH='';
+  myC.forEach(function(c){
+    cmtH+='<div class="cmt'+(c.featured?' ft':'')+'"><div class="cmt-head"><span class="cmt-user">👤 '+c.username+'</span><span class="cmt-date">'+c.date+'</span></div><div class="cmt-text">'+c.text+'</div>'+
+    (isAdmin?'<div style="margin-top:7px;display:flex;gap:5px"><button class="btn btn-sm btn-s" data-action="toggle-ft" data-cid="'+c.id+'">'+(c.featured?'حذف برگزیده':'برگزیده')+'</button><button class="btn btn-sm btn-d" data-action="del-cmt" data-cid="'+c.id+'">حذف</button></div>':'')+'</div>';
+  });
+  var ac=S.user
+    ?'<div style="margin-bottom:18px"><textarea class="fi" id="cmt-text" rows="3" placeholder="نظر..."></textarea><button class="btn btn-p btn-sm" style="margin-top:7px" data-action="add-cmt" data-pid="'+p.id+'">ثبت نظر</button></div>'
+    :'<p style="color:var(--muted);font-size:.83rem;margin-bottom:14px">برای نظر وارد شوید</p>';
+  return '<div class="section fade-in"><div class="pd-wrap"><div>'+galH+'</div><div class="pd-info">'+
+    '<div style="color:var(--muted);font-size:.78rem">'+(cat?cat.name:'')+'</div><h1>'+p.name+'</h1>'+
+    '<p style="color:var(--muted);font-size:.88rem;margin:6px 0">'+(p.description||'')+'</p>'+
+    '<div class="price">'+fmt(p.price)+'</div>'+stkH+specH+
+    (p.stock>0?'<button class="btn btn-p" style="margin-top:14px" data-action="add-cart" data-id="'+p.id+'">🛒 افزودن به سبد</button>':'')+
+    '</div></div><div style="margin-top:36px"><div class="section-title">نظرات</div>'+ac+
+    (cmtH||'<div class="empty"><p>نظری نیست</p></div>')+'</div></div>';
+}
+
+function switchGal(idx,imgs){
+  document.getElementById('gal-main').src=imgs[idx];
+  document.getElementById('gal-main').onclick=function(){openLB(imgs,idx)};
+  document.querySelectorAll('.gallery-thumb').forEach(function(t,i){t.className='gallery-thumb'+(i===idx?' active':'')});
+}
+
+function pgCart(){
+  if(!S.cart.length)return'<div class="section fade-in"><div class="empty"><div class="ic">🛒</div><p>سبد خالی</p><button class="btn btn-p" data-nav="home">بازگشت</button></div></div>';
+  var prods=L.get('products')||[],total=0,ih='';
+  S.cart.forEach(function(item){
+    var p=null;prods.forEach(function(x){if(x.id===item.pid)p=x});if(!p)return;
+    var sub=p.price*item.qty;total+=sub;
+    var fi=getFirstImg(p);
+    var img=fi?'<img src="'+fi+'">':'<div class="ph" style="width:72px;height:72px;font-size:1.3rem;aspect-ratio:auto">🧦</div>';
+    ih+='<div class="ci">'+img+'<div class="ci-info"><div class="ci-name">'+p.name+'</div><div class="ci-price">'+fmt(p.price)+' × '+item.qty+'</div></div>'+
+      '<div class="qc"><button class="qb" data-action="cart-minus" data-pid="'+p.id+'">−</button>'+
+      '<span style="font-weight:700;min-width:22px;text-align:center">'+item.qty+'</span>'+
+      '<button class="qb" data-action="cart-plus" data-pid="'+p.id+'">+</button></div>'+
+      '<div style="font-weight:700;color:var(--accent);min-width:85px;text-align:left">'+fmt(sub)+' ت</div>'+
+      '<button class="qb" data-action="cart-remove" data-pid="'+p.id+'" style="color:var(--err)">✕</button></div>';
+  });
+  return '<div class="section fade-in"><div class="section-title">سبد خرید</div>'+ih+
+    '<div style="background:var(--s1);border:1px solid var(--border);border-radius:var(--r);padding:18px;margin-top:14px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">'+
+    '<div style="font-size:1.15rem;font-weight:800">جمع: <span style="color:var(--accent)">'+fmt(total)+' تومان</span></div>'+
+    '<button class="btn btn-p" data-nav="checkout">تکمیل خرید</button></div></div>';
+}
+
+function pgChk(){
+  if(!S.cart.length)return'<div class="section fade-in"><div class="empty"><p>سبد خالی</p></div></div>';
+  var prods=L.get('products')||[],total=0,sh='';
+  S.cart.forEach(function(item){
+    var p=null;prods.forEach(function(x){if(x.id===item.pid)p=x});if(!p)return;
+    var sub=p.price*item.qty;total+=sub;
+    sh+='<div class="chk-row"><span>'+p.name+' × '+item.qty+'</span><span>'+fmt(sub)+' تومان</span></div>';
+  });
+  var proofH=window._upProof?'<div style="margin-top:8px"><img src="'+window._upProof+'" style="max-width:200px;border-radius:8px;border:1px solid var(--border)"></div>':'<div>📷 عکس رسید</div>';
+  return '<div class="section fade-in" style="max-width:580px;margin:0 auto"><div class="section-title">تکمیل خرید</div>'+
+    '<div class="chk-sum"><h3>خلاصه</h3>'+sh+'<div class="chk-row" style="border:none;padding-top:14px"><span style="font-weight:700">جمع:</span><span class="chk-total">'+fmt(total)+' تومان</span></div></div>'+
+    '<div class="bank-card" style="margin-top:20px"><div class="bank-cl">صاحب حساب</div>'+
+    '<div style="text-align:center;font-weight:700;margin-bottom:10px">'+CARD_OWNER+'</div>'+
+    '<div class="bank-cl">شماره کارت</div><div class="bank-cn">'+CARD_NUMBER+'</div>'+
+    '<div style="text-align:center;margin-top:10px;font-size:1.05rem;font-weight:700;color:var(--accent)">'+fmt(total)+' تومان</div></div>'+
+    '<div style="background:var(--accent-l);border:1px solid var(--accent);border-radius:var(--r-sm);padding:14px;margin:14px 0;font-size:.83rem">مبلغ را به کارت بالا به نام <strong>'+CARD_OWNER+'</strong> واریز کنید.</div>'+
+    '<div class="fg"><label>نام</label><input type="text" class="fi" id="pay-name" value="'+(S.user?S.user.username:'')+'"></div>'+
+    '<div class="fg"><label>تلفن</label><input type="tel" class="fi" id="pay-phone" placeholder="09xxxxxxxxx"></div>'+
+    '<div class="fg"><label>کد پستی</label><input type="text" class="fi" id="pay-postal" placeholder="کد پستی"></div>'+
+    '<div class="fg"><label>آدرس</label><textarea class="fi" id="pay-addr" rows="3"></textarea></div>'+
+    '<div class="fg"><label>عکس رسید (الزامی)</label><div class="img-up" id="proof-area">'+proofH+'<input type="file" id="proof-file" accept="image/*"></div></div>'+
+    '<button class="btn btn-p btn-blk" style="padding:14px" data-action="confirm-pay">✅ ثبت سفارش</button></div>';
+}
+
+function pgProf(){
+  if(!S.user)return'';var u=S.user;
+  return '<div class="section fade-in"><div class="prof-h"><div class="prof-av">'+u.username.charAt(0)+'</div>'+
+    '<div><h2 style="font-size:1.15rem;font-weight:700">'+u.username+'</h2>'+
+    (u.isAdmin?'<span class="status s-conf" style="margin-top:6px">👑 ادمین</span>':'')+'</div></div>'+
+    '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+    '<button class="btn btn-s" data-nav="orders">📦 سفارش‌ها</button>'+
+    '<button class="btn btn-s" data-nav="support">💬 پشتیبانی</button>'+
+    (u.isAdmin?'<button class="btn btn-p" data-nav="admin">⚙️ ادمین</button>':'')+
+    (!u.isAdmin?'<button class="btn btn-s" data-nav="admin-code">🔑 کد ادمین</button>':'')+
+    '</div></div>';
+}
+
+function pgOrd(){
+  var ao=L.get('orders')||[],orders=[];
+  ao.forEach(function(o){if(o.userId===S.user.id&&!o.hiddenFromUser)orders.push(o)});
+  orders.reverse();
+  var sm={pending:'در انتظار',confirmed:'تأیید شده',rejected:'رد شده',shipped:'ارسال شده',delivered:'تحویل شده'};
+  var scm={pending:'pend',confirmed:'conf',rejected:'rej',shipped:'ship',delivered:'del'};
+  var prods=L.get('products')||[];
+  if(!orders.length)return'<div class="section fade-in"><div class="section-title">سفارش‌ها</div><div class="empty"><div class="ic">📦</div><p>سفارشی ندارید</p></div></div>';
+  var h='<div class="section fade-in"><div class="section-title">سفارش‌های من</div>';
+  orders.forEach(function(o){
+    h+='<div class="card" style="margin-bottom:14px;padding:16px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">'+
+      '<span style="font-size:.78rem;color:var(--muted)">کد: '+o.id.slice(-6)+'</span>'+
+      '<span style="font-size:.78rem;color:var(--muted)">'+o.date+'</span>'+
+      '<span class="status s-'+(scm[o.status]||'pend')+'">'+(sm[o.status]||o.status)+'</span></div>';
+    o.items.forEach(function(it){
+      var p=null;prods.forEach(function(x){if(x.id===it.pid)p=x});
+      if(p)h+='<div style="display:flex;justify-content:space-between;padding:5px 0;font-size:.83rem"><span>'+p.name+' × '+it.qty+'</span><span style="color:var(--accent)">'+fmt(p.price*it.qty)+' ت</span></div>';
+    });
+    h+='<div style="text-align:left;padding-top:8px;border-top:1px solid var(--border);margin-top:7px;font-weight:700">جمع: <span style="color:var(--accent)">'+fmt(o.total)+' تومان</span></div>';
+    if(o.adminMsgs&&o.adminMsgs.length){
+      h+='<div style="margin-top:12px"><div style="font-size:.82rem;font-weight:700;color:var(--accent);margin-bottom:6px">📌 پیام ادمین:</div>';
+      o.adminMsgs.forEach(function(m){
+        var tl=m.type==='reject'?'❌ دلیل رد':m.type==='delivery'?'📦 اطلاعات پست':'💬 پیام';
+        h+='<div class="msg-box"><div class="msg-label">'+tl+' - '+m.date+'</div><div style="font-size:.85rem">'+m.text+'</div></div>';
+      }); h+='</div>';
+    } h+='</div>';
+  }); h+='</div>'; return h;
+}
+
+function pgSearch(){
+  var q=S.vd||S.sq;
+  if(!q)return'<div class="section fade-in"><div class="section-title">جستجو</div><div class="empty"><p>عبارتی جستجو کنید</p></div></div>';
+  var prods=L.get('products')||[],res=[];
+  prods.forEach(function(p){if(p.name.indexOf(q)!==-1||(p.description&&p.description.indexOf(q)!==-1))res.push(p)});
+  var ph='';res.forEach(function(p){ph+=pCard(p)});
+  return '<div class="section fade-in"><div class="section-title">نتایج «'+q+'»</div>'+
+    (res.length?'<div class="pg">'+ph+'</div>':'<div class="empty"><div class="ic">🔍</div><p>یافت نشد</p></div>')+'</div>';
+}
+
+function pgSup(){
+  if(!S.user)return'';var sups=L.get('supports')||[],conv=null;
+  sups.forEach(function(s){if(s.userId===S.user.id&&!s.hiddenFromUser)conv=s});
+  if(!conv){conv={id:uid(),userId:S.user.id,username:S.user.username,messages:[],date:now(),hiddenFromAdmin:false,hiddenFromUser:false};sups.push(conv);L.set('supports',sups)}
+  var mh='';conv.messages.forEach(function(m){mh+='<div class="chat-m '+m.sender+'"><span>'+m.text+'</span><span class="mt">'+m.date+'</span></div>'});
+  return '<div class="section fade-in" style="max-width:680px;margin:0 auto"><div class="section-title">💬 پشتیبانی</div>'+
+    '<div class="chat-msgs" id="chat-box">'+(mh||'<div style="text-align:center;color:var(--muted);padding:18px">پیامی بنویسید</div>')+'</div>'+
+    '<div style="display:flex;gap:8px"><input type="text" class="fi" id="sup-msg" placeholder="پیام..."><button class="btn btn-p" data-action="send-sup">ارسال</button></div></div>';
+}
+
+function pgBanPage(){
+  var bid=S.vd,banners=L.get('banners')||[],b=null;
+  banners.forEach(function(x){if(x.id===bid)b=x});
+  if(!b)return'<div class="empty"><p>یافت نشد</p></div>';
+  return '<div class="section fade-in" style="max-width:800px;margin:0 auto">'+
+    (b.image?'<img src="'+b.image+'" style="width:100%;border-radius:var(--r);margin-bottom:20px;aspect-ratio:2.2;object-fit:cover">':'')+
+    '<h1 style="font-size:1.5rem;font-weight:800;margin-bottom:16px">'+b.name+'</h1>'+
+    '<div style="line-height:2;color:var(--muted);font-size:.95rem;white-space:pre-wrap">'+(b.content||'')+'</div>'+
+    '<button class="btn btn-s" style="margin-top:24px" data-nav="home">← بازگشت</button></div>';
+}
+
+/* ═══════ ADMIN ═══════ */
+function admWrap(c){
+  var mi=[{k:'dashboard',i:'📊',l:'داشبورد'},{k:'products',i:'📦',l:'محصولات'},{k:'categories',i:'📁',l:'دسته‌بندی'},
+    {k:'orders',i:'🧾',l:'سفارش‌ها'},{k:'comments',i:'💬',l:'نظرات'},{k:'support',i:'🎧',l:'پشتیبانی'},
+    {k:'banners',i:'📢',l:'بنرها'},{k:'users',i:'👥',l:'کاربران'}];
+  var panel=S.view.replace('admin-','').replace('admin','dashboard');
+  var menu='';mi.forEach(function(m){menu+='<div class="adm-mi'+(panel===m.k?' on':'')+'" data-action="adm-nav" data-panel="'+m.k+'">'+m.i+' '+m.l+'</div>'});
+  return '<div class="section fade-in"><div class="adm-layout"><div class="adm-side">'+
+    '<div style="text-align:center;padding:10px 0;margin-bottom:10px;border-bottom:1px solid var(--border)">'+
+    '<div style="font-size:1.2rem;font-weight:800;color:var(--accent)">⚙️ ادمین</div></div>'+menu+'</div>'+
+    '<div class="adm-content">'+c+'</div></div></div>';
+}
+
+function admDash(){
+  var p=L.get('products')||[],o=L.get('orders')||[],u=L.get('users')||[],cm=L.get('comments')||[];
+  var pend=0,sales=0;o.forEach(function(x){if(x.status==='pending')pend++;if(x.status==='confirmed'||x.status==='shipped'||x.status==='delivered')sales+=x.total});
+  return admWrap('<div class="stats-g">'+
+    '<div class="stat-c"><div class="stat-n">'+p.length+'</div><div class="stat-l">محصولات</div></div>'+
+    '<div class="stat-c"><div class="stat-n">'+o.length+'</div><div class="stat-l">سفارش‌ها</div></div>'+
+    '<div class="stat-c"><div class="stat-n">'+fmt(sales)+'</div><div class="stat-l">💰 فروش موفق</div></div>'+
+    '<div class="stat-c"><div class="stat-n">'+u.length+'</div><div class="stat-l">کاربران</div></div>'+
+    '<div class="stat-c"><div class="stat-n">'+pend+'</div><div class="stat-l">در انتظار</div></div>'+
+    '<div class="stat-c"><div class="stat-n">'+cm.length+'</div><div class="stat-l">نظرات</div></div></div>');
+}
+
+function admProds(){
+  var prods=L.get('products')||[],rows='';
+  prods.forEach(function(p){
+    var fi=getFirstImg(p);var img=fi?'<img src="'+fi+'" style="width:44px;height:44px;object-fit:cover;border-radius:8px">':'🧦';
+    rows+='<tr><td>'+img+'</td><td style="font-weight:600">'+p.name+'</td><td style="color:var(--accent)">'+fmt(p.price)+'</td><td>'+p.stock+'</td><td>'+getPImgs(p).length+'</td><td><button class="btn btn-sm btn-s" data-action="edit-prod" data-id="'+p.id+'">✏️</button> <button class="btn btn-sm btn-d" data-action="del-prod" data-id="'+p.id+'">🗑️</button></td></tr>';
+  });
+  return admWrap('<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><h2>محصولات</h2><button class="btn btn-p" data-action="adm-add-prod">+ افزودن</button></div>'+
+    (prods.length?'<div class="tw"><table><thead><tr><th>عکس</th><th>نام</th><th>قیمت</th><th>موجودی</th><th>تصاویر</th><th>عملیات</th></tr></thead><tbody>'+rows+'</tbody></table></div>':'<div class="empty"><p>محصولی نیست</p></div>'));
+}
+
+function admAddP(){
+  var cats=L.get('categories')||[],opts='<option value="">انتخاب</option>';
+  cats.forEach(function(c){opts+='<option value="'+c.id+'">'+c.name+'</option>'});
+  return admWrap('<h2 style="margin-bottom:18px">افزودن محصول</h2><div style="max-width:580px">'+
+    '<div class="fg"><label>تصاویر</label><div class="multi-img-upload" id="img-gallery"></div><div class="img-add-btn" id="img-add-wrap"><span style="font-size:1.5rem">+</span><span>افزودن</span><input type="file" id="img-add-input" accept="image/*" multiple></div></div>'+
+    '<div class="fg"><label>آدرس تصویر</label><input type="text" class="fi" id="p-img-url" placeholder="https://..."><button class="btn btn-sm btn-s" style="margin-top:6px" data-action="add-img-url">+</button></div>'+
+    '<div class="fg"><label>نام</label><input type="text" class="fi" id="p-name"></div>'+
+    '<div class="fg"><label>توضیحات</label><textarea class="fi" id="p-desc"></textarea></div>'+
+    '<div class="fr"><div class="fg"><label>قیمت</label><input type="number" class="fi" id="p-price"></div><div class="fg"><label>موجودی</label><input type="number" class="fi" id="p-stock" value="10"></div></div>'+
+    '<div class="fg"><label>دسته‌بندی</label><select class="fi" id="p-cat">'+opts+'</select></div>'+
+    '<div class="fg"><label>مشخصات</label><div id="specs-box"></div><button class="btn btn-sm btn-s" type="button" data-action="add-spec" style="margin-top:7px">+</button></div>'+
+    '<button class="btn btn-p btn-blk" style="margin-top:14px" data-action="save-prod">💾 ذخیره</button></div>');
+}
+
+function admEditP(){
+  var pid=S.vd,prods=L.get('products')||[],p=null;
+  prods.forEach(function(x){if(x.id===pid)p=x});
+  if(!p)return admWrap('<div class="empty"><p>یافت نشد</p></div>');
+  var cats=L.get('categories')||[],opts='';
+  cats.forEach(function(c){opts+='<option value="'+c.id+'"'+(c.id===p.category?' selected':'')+'>'+c.name+'</option>'});
+  var spH='';
+  if(p.specs)p.specs.forEach(function(s,i){spH+='<div class="fr" style="margin-bottom:7px" data-si="'+i+'"><input type="text" class="fi spec-k" value="'+s.key+'"><div style="display:flex;gap:5px"><input type="text" class="fi spec-v" value="'+s.value+'" style="flex:1"><button class="btn btn-sm btn-d" data-action="rm-spec" data-idx="'+i+'">✕</button></div></div>'});
+  return admWrap('<h2 style="margin-bottom:18px">ویرایش</h2><div style="max-width:580px">'+
+    '<div class="fg"><label>تصاویر</label><div class="multi-img-upload" id="img-gallery"></div><div class="img-add-btn" id="img-add-wrap"><span style="font-size:1.5rem">+</span><span>افزودن</span><input type="file" id="img-add-input" accept="image/*" multiple></div></div>'+
+    '<div class="fg"><label>آدرس</label><input type="text" class="fi" id="p-img-url"><button class="btn btn-sm btn-s" style="margin-top:6px" data-action="add-img-url">+</button></div>'+
+    '<div class="fg"><label>نام</label><input type="text" class="fi" id="p-name" value="'+p.name+'"></div>'+
+    '<div class="fg"><label>توضیحات</label><textarea class="fi" id="p-desc">'+(p.description||'')+'</textarea></div>'+
+    '<div class="fr"><div class="fg"><label>قیمت</label><input type="number" class="fi" id="p-price" value="'+p.price+'"></div><div class="fg"><label>موجودی</label><input type="number" class="fi" id="p-stock" value="'+p.stock+'"></div></div>'+
+    '<div class="fg"><label>دسته</label><select class="fi" id="p-cat">'+opts+'</select></div>'+
+    '<div class="fg"><label>مشخصات</label><div id="specs-box">'+spH+'</div><button class="btn btn-sm btn-s" type="button" data-action="add-spec" style="margin-top:7px">+</button></div>'+
+    '<input type="hidden" id="edit-pid" value="'+pid+'"><button class="btn btn-p btn-blk" style="margin-top:14px" data-action="update-prod">💾 بروزرسانی</button></div>');
+}
+
+function renderImgG(){var g=document.getElementById('img-gallery');if(!g)return;var imgs=window._stagedImgs||[];g.innerHTML='';imgs.forEach(function(src,i){var w=document.createElement('div');w.className='img-thumb-wrap';w.innerHTML='<img src="'+src+'"><button class="img-thumb-rm" onclick="rmStaged('+i+')" type="button">✕</button>';g.appendChild(w)})}
+function rmStaged(idx){if(window._stagedImgs){window._stagedImgs.splice(idx,1);renderImgG()}}
+
+function admCats(){
+  var cats=L.get('categories')||[],rows='';
+  cats.forEach(function(c){rows+='<div style="display:flex;align-items:center;gap:10px;padding:11px;background:var(--s2);border-radius:var(--r-sm);margin-bottom:7px"><span style="font-size:1.4rem">'+(c.icon||'🧦')+'</span><span style="flex:1;font-weight:600">'+c.name+'</span><button class="btn btn-sm btn-d" data-action="del-cat" data-id="'+c.id+'">🗑️</button></div>'});
+  return admWrap('<h2 style="margin-bottom:18px">دسته‌بندی‌ها</h2><div style="display:flex;gap:8px;margin-bottom:18px;flex-wrap:wrap"><input type="text" class="fi" id="new-cat-name" placeholder="نام" style="flex:1;min-width:180px"><input type="text" class="fi" id="new-cat-icon" placeholder="ایموجی" style="width:90px"><button class="btn btn-p" data-action="add-cat">+</button></div>'+
+    (rows||'<div class="empty"><p>دسته‌بندی نیست</p></div>'));
+}
+
+function admOrds(){
+  var ao=L.get('orders')||[],orders=[];
+  ao.forEach(function(o){if(!o.hiddenFromAdmin)orders.push(o)});orders.reverse();
+  var prods=L.get('products')||[],users=L.get('users')||[];
+  var sm={pending:'در انتظار',confirmed:'تأیید',rejected:'رد',shipped:'ارسال',delivered:'تحویل'};
+  var scm={pending:'pend',confirmed:'conf',rejected:'rej',shipped:'ship',delivered:'del'};
+  if(!orders.length)return admWrap('<h2>سفارش‌ها</h2><div class="empty"><p>سفارشی نیست</p></div>');
+  var rows='';
+  orders.forEach(function(o){
+    var u=null;users.forEach(function(x){if(x.id===o.userId)u=x});
+    var names=[];o.items.forEach(function(it){var p=null;prods.forEach(function(x){if(x.id===it.pid)p=x});names.push(p?p.name+'×'+it.qty:'-')});
+    rows+='<tr style="cursor:pointer" data-action="open-order" data-oid="'+o.id+'"><td style="font-size:.72rem">'+o.id.slice(-6)+'</td><td>'+(u?u.username:'?')+'</td><td style="font-size:.78rem">'+names.join(', ')+'</td><td style="color:var(--accent);font-weight:700">'+fmt(o.total)+'</td><td><span class="status s-'+(scm[o.status]||'pend')+'">'+(sm[o.status]||o.status)+'</span></td><td style="font-size:.75rem;color:var(--muted)">'+o.date+'</td></tr>';
+  });
+  return admWrap('<h2 style="margin-bottom:18px">سفارش‌ها</h2><div class="tw"><table><thead><tr><th>کد</th><th>مشتری</th><th>اقلام</th><th>مبلغ</th><th>وضعیت</th><th>تاریخ</th></tr></thead><tbody>'+rows+'</tbody></table></div>');
+}
+
+function admOrdD(){
+  var oid=S.vd,orders=L.get('orders')||[],o=null;
+  orders.forEach(function(x){if(x.id===oid)o=x});
+  if(!o)return admWrap('<div class="empty"><p>یافت نشد</p></div>');
+  var prods=L.get('products')||[];
+  var sm={pending:'در انتظار',confirmed:'تأیید شده',rejected:'رد شده',shipped:'ارسال شده',delivered:'تحویل شده'};
+  var scm={pending:'pend',confirmed:'conf',rejected:'rej',shipped:'ship',delivered:'del'};
+  var ih='';
+  o.items.forEach(function(it){var p=null;prods.forEach(function(x){if(x.id===it.pid)p=x});if(p)ih+='<div style="display:flex;justify-content:space-between;padding:6px 0;font-size:.85rem"><span>'+p.name+' × '+it.qty+'</span><span style="color:var(--accent)">'+fmt(p.price*it.qty)+' ت</span></div>'});
+  var mh='';
+  if(o.adminMsgs&&o.adminMsgs.length){
+    mh='<div style="margin-top:14px"><div style="font-size:.82rem;font-weight:700;color:var(--accent);margin-bottom:6px">پیام‌ها:</div>';
+    o.adminMsgs.forEach(function(m){var l=m.type==='reject'?'❌ رد':m.type==='delivery'?'📦 پست':'💬';mh+='<div class="msg-box"><div class="msg-label">'+l+' - '+m.date+'</div><div style="font-size:.85rem">'+m.text+'</div></div>'});
+    mh+='</div>';
+  }
+  return admWrap('<button class="btn btn-s btn-sm" data-action="adm-nav" data-panel="orders" style="margin-bottom:16px">← بازگشت</button><h2 style="margin-bottom:16px">جزئیات سفارش</h2>'+
+    '<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">'+
+    '<div class="card" style="padding:18px"><h3 style="font-size:.92rem;margin-bottom:10px;color:var(--accent)">مشتری</h3>'+
+    '<p style="font-size:.85rem">👤 '+(o.customerName||'-')+'</p><p style="font-size:.85rem">📱 '+(o.customerPhone||'-')+'</p>'+
+    '<p style="font-size:.85rem">📮 '+(o.customerPostal||'-')+'</p><p style="font-size:.85rem">📍 '+(o.customerAddress||'-')+'</p></div>'+
+    '<div class="card" style="padding:18px"><h3 style="font-size:.92rem;margin-bottom:10px;color:var(--accent)">اقلام</h3>'+ih+
+    '<div style="text-align:left;padding-top:8px;border-top:1px solid var(--border);margin-top:8px;font-weight:700">جمع: <span style="color:var(--accent)">'+fmt(o.total)+' ت</span></div>'+
+    '<div style="margin-top:8px"><span class="status s-'+(scm[o.status]||'pend')+'">'+(sm[o.status]||o.status)+'</span></div></div></div>'+
+    (o.paymentProof?'<div style="margin-top:16px"><h3 style="font-size:.92rem;margin-bottom:8px">📸 رسید</h3><img src="'+o.paymentProof+'" style="max-width:350px;border-radius:var(--r);border:1px solid var(--border)"></div>':'')+mh+
+    '<div style="margin-top:18px"><div class="fg"><label>پیام</label><textarea class="fi" id="adm-ord-msg" placeholder="..."></textarea></div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-p" data-action="confirm-ord" data-oid="'+oid+'">✅ تأیید</button><button class="btn btn-d" data-action="reject-ord" data-oid="'+oid+'">❌ رد</button><button class="btn btn-s" data-action="send-ord-msg" data-oid="'+oid+'">💬 پیام</button><button class="btn btn-s" data-action="set-ship" data-oid="'+oid+'">📦 ارسال</button><button class="btn btn-s" data-action="set-del" data-oid="'+oid+'">📬 تحویل</button><button class="btn btn-d" data-action="hide-ord" data-oid="'+oid+'">🗑️</button></div></div>');
+}
+
+function admCmts(){
+  var cm=L.get('comments')||[],prods=L.get('products')||[];
+  if(!cm.length)return admWrap('<h2>نظرات</h2><div class="empty"><p>نظری نیست</p></div>');
+  var h='<h2 style="margin-bottom:18px">نظرات</h2>';
+  cm.slice().reverse().forEach(function(c){var p=null;prods.forEach(function(x){if(x.id===c.productId)p=x});
+    h+='<div class="cmt'+(c.featured?' ft':'')+'" style="margin-bottom:9px"><div class="cmt-head"><span class="cmt-user">👤 '+c.username+'</span><span style="font-size:.72rem;color:var(--muted)">'+(p?p.name:'-')+' | '+c.date+'</span></div><div class="cmt-text">'+c.text+'</div><div style="margin-top:7px;display:flex;gap:5px"><button class="btn btn-sm btn-s" data-action="toggle-ft" data-cid="'+c.id+'">'+(c.featured?'حذف برگزیده':'⭐ برگزیده')+'</button><button class="btn btn-sm btn-d" data-action="del-cmt" data-cid="'+c.id+'">🗑️</button></div></div>';
+  }); return admWrap(h);
+}
+
+function admSup(){
+  var sups=L.get('supports')||[],vis=[];
+  sups.forEach(function(s){if(!s.hiddenFromAdmin)vis.push(s)});
+  if(!vis.length)return admWrap('<h2>پشتیبانی</h2><div class="empty"><p>پیامی نیست</p></div>');
+  var h='<h2 style="margin-bottom:18px">پشتیبانی</h2>';
+  vis.forEach(function(s){var last=s.messages.length?s.messages[s.messages.length-1]:null;
+    h+='<div class="card" style="margin-bottom:10px;padding:14px;cursor:pointer" data-action="open-sup" data-sid="'+s.id+'"><div style="display:flex;justify-content:space-between"><div><span style="font-weight:700">👤 '+s.username+'</span><span style="font-size:.72rem;color:var(--muted);margin-right:10px"> '+s.messages.length+' پیام</span></div><span style="font-size:.78rem;color:var(--muted)">'+(last?last.date:s.date)+'</span></div>'+
+    (last?'<div style="font-size:.83rem;color:var(--muted);margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:380px">'+last.text+'</div>':'')+'</div>';
+  }); return admWrap(h);
+}
+
+function admSupC(){
+  var sid=S.vd,sups=L.get('supports')||[],conv=null;
+  sups.forEach(function(s){if(s.id===sid)conv=s});
+  if(!conv)return admWrap('<p>یافت نشد</p>');
+  var mh='';conv.messages.forEach(function(m){mh+='<div class="chat-m '+m.sender+'"><span>'+m.text+'</span><span class="mt">'+(m.sender==='admin'?'ادمین':conv.username)+' - '+m.date+'</span></div>'});
+  return admWrap('<button class="btn btn-s btn-sm" data-action="adm-nav" data-panel="support" style="margin-bottom:14px">← بازگشت</button><h2 style="margin-bottom:14px">💬 '+conv.username+'</h2>'+
+    '<div class="chat-msgs" id="chat-box">'+(mh||'خالی')+'</div>'+
+    '<div style="display:flex;gap:8px"><input type="text" class="fi" id="adm-reply" placeholder="پاسخ..."><button class="btn btn-p" data-action="adm-reply" data-sid="'+sid+'">ارسال</button></div>'+
+    '<button class="btn btn-d btn-sm" style="margin-top:10px" data-action="hide-sup" data-sid="'+sid+'">🗑️ حذف</button>');
+}
+
+function admBans(){
+  var banners=L.get('banners')||[];
+  var h='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:18px"><h2>بنرها</h2><button class="btn btn-p" data-action="adm-add-banner">+ بنر</button></div>';
+  if(!banners.length)return admWrap(h+'<div class="empty"><p>بنری نیست</p></div>');
+  banners.forEach(function(b){h+='<div class="card" style="margin-bottom:10px;padding:14px;display:flex;gap:14px;align-items:center">'+
+    (b.image?'<img src="'+b.image+'" style="width:120px;height:50px;object-fit:cover;border-radius:8px">':'<div style="width:120px;height:50px;background:var(--s2);border-radius:8px;display:flex;align-items:center;justify-content:center">📢</div>')+
+    '<div style="flex:1"><div style="font-weight:700">'+b.name+'</div><div style="font-size:.78rem;color:var(--muted)">'+(b.active!==false?'✅ فعال':'❌ غیرفعال')+'</div></div>'+
+    '<button class="btn btn-sm btn-s" data-action="edit-banner" data-id="'+b.id+'">✏️</button> <button class="btn btn-sm btn-d" data-action="del-banner" data-id="'+b.id+'">🗑️</button></div>'});
+  return admWrap(h);
+}
+
+function admAddB(){
+  return admWrap('<h2 style="margin-bottom:18px">افزودن بنر</h2><div style="max-width:580px">'+
+    '<div class="fg"><label>تصویر</label><div class="img-up" id="banner-img-area"><div>📷 آپلود</div><input type="file" id="b-img" accept="image/*"></div><input type="text" class="fi" id="b-img-url" placeholder="آدرس" style="margin-top:7px"></div>'+
+    '<div class="fg"><label>نام</label><input type="text" class="fi" id="b-name"></div>'+
+    '<div class="fg"><label>متن</label><textarea class="fi" id="b-content" rows="6"></textarea></div>'+
+    '<div class="fg"><label><input type="checkbox" id="b-active" checked> فعال</label></div>'+
+    '<button class="btn btn-p btn-blk" data-action="save-banner">💾 ذخیره</button></div>');
+}
+
+function admEditB(){
+  var bid=S.vd,banners=L.get('banners')||[],b=null;
+  banners.forEach(function(x){if(x.id===bid)b=x});
+  if(!b)return admWrap('<div class="empty"><p>یافت نشد</p></div>');
+  return admWrap('<h2 style="margin-bottom:18px">ویرایش بنر</h2><div style="max-width:580px">'+
+    '<div class="fg"><label>تصویر</label>'+(b.image?'<img src="'+b.image+'" style="width:180px;border-radius:8px;margin-bottom:7px">':'')+'<div class="img-up" id="banner-img-area"><div>📷 تغییر</div><input type="file" id="b-img" accept="image/*"></div><input type="text" class="fi" id="b-img-url" value="'+(b.image||'')+'" style="margin-top:7px"></div>'+
+    '<div class="fg"><label>نام</label><input type="text" class="fi" id="b-name" value="'+b.name+'"></div>'+
+    '<div class="fg"><label>متن</label><textarea class="fi" id="b-content" rows="6">'+(b.content||'')+'</textarea></div>'+
+    '<div class="fg"><label><input type="checkbox" id="b-active"'+(b.active!==false?' checked':'')+'> فعال</label></div>'+
+    '<input type="hidden" id="edit-bid" value="'+bid+'"><button class="btn btn-p btn-blk" data-action="update-banner">💾 بروزرسانی</button></div>');
+}
+
+function admUsrs(){
+  var users=L.get('users')||[],rows='';
+  users.forEach(function(u){rows+='<tr><td style="font-weight:600">'+u.username+'</td><td>'+(u.isAdmin?'<span class="status s-conf">👑 ادمین</span>':'<span class="status s-pend">کاربر</span>')+'</td><td style="font-size:.75rem;color:var(--muted)">'+(u.createdAt||'')+'</td></tr>'});
+  return admWrap('<h2 style="margin-bottom:18px">کاربران</h2><div class="tw"><table><thead><tr><th>نام</th><th>نقش</th><th>تاریخ</th></tr></thead><tbody>'+rows+'</tbody></table></div>');
+}
+
+/* ═══════════════════════════════════════════════════════
+   EVENTS
+   ═══════════════════════════════════════════════════════ */
+function bindPage(){
+  var imgIn=document.getElementById('img-add-input');
+  if(imgIn)imgIn.addEventListener('change',function(e){var files=e.target.files;if(!files.length)return;if(!window._stagedImgs)window._stagedImgs=[];var proms=[];for(var i=0;i<files.length;i++)proms.push(resizeImg(files[i]));Promise.all(proms).then(function(res){res.forEach(function(b){window._stagedImgs.push(b)});renderImgG()});e.target.value=''});
+  renderImgG();
+  var bImg=document.getElementById('b-img');
+  if(bImg)bImg.addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;resizeImg(f).then(function(b){window._upBanImg=b;var a=document.getElementById('banner-img-area');if(a){a.classList.add('has-img');a.innerHTML='<img src="'+b+'"><input type="file" id="b-img" accept="image/*">'}})});
+  var pf=document.getElementById('proof-file');
+  if(pf)pf.addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;resizeImg(f).then(function(b){window._upProof=b;var a=document.getElementById('proof-area');if(a){a.classList.add('has-img');a.innerHTML='<img src="'+b+'"><input type="file" id="proof-file" accept="image/*">'}})});
+  var sb=document.getElementById('s-btn');if(sb)sb.onclick=function(){S.sq=document.getElementById('s-input').value.trim();nav('search',S.sq)};
+  var si=document.getElementById('s-input');if(si)si.onkeydown=function(e){if(e.key==='Enter'){S.sq=si.value.trim();nav('search',S.sq)}};
+  var cb=document.getElementById('chat-box');if(cb)cb.scrollTop=cb.scrollHeight;
+}
+
+document.addEventListener('click',function(ev){
+  var el=ev.target;if(!el)return;if(el.nodeType===3)el=el.parentNode;if(!el||!el.closest)return;
+
+  var navEl=el.closest('[data-nav]');
+  if(navEl){
+    var nv=navEl.getAttribute('data-nav'),nid=navEl.getAttribute('data-id')||'';
+    if(nv==='home')nav('home');
+    else if(nv==='cat')nav('category',nid);
+    else if(nv==='product')nav('product',nid);
+    else if(nv==='cart')nav('cart');
+    else if(nv==='checkout'){if(!S.user){toast('وارد شوید','error');return}nav('checkout')}
+    else if(nv==='profile')nav('profile');
+    else if(nv==='orders')nav('orders');
+    else if(nv==='support')nav('support');
+    else if(nv==='admin')nav('admin');
+    else if(nv==='banner')nav('banner-page',nid);
+    else if(nv==='logout'){
+      S.user=null; localStorage.removeItem('sk_user');
+      toast('خارج شدید','info'); nav('auth');
+    }
+    else if(nv==='admin-code'){
+      openModal('<div style="font-size:1.1rem;font-weight:700;margin-bottom:16px">🔑 کد ادمین</div><div class="fg"><input type="password" class="fi" id="acd-in" placeholder="کد"></div><button class="btn btn-p btn-blk" id="acd-btn">تأیید</button>');
+      setTimeout(function(){var b=document.getElementById('acd-btn');if(b)b.onclick=function(){var c=document.getElementById('acd-in').value.trim();if(c===ADMIN_CODE){var us=L.get('users');us.forEach(function(u){if(u.id===S.user.id){u.isAdmin=true;S.user=u}});L.set('users',us);localStorage.setItem('sk_user',JSON.stringify(S.user));closeModal();toast('👑 ادمین شدید!','success');render()}else toast('کد اشتباه','error')}},100);
+    }
+    return;
+  }
+
+  var act=el.closest('[data-action]');
+  if(!act)return;
+  var a=act.getAttribute('data-action');
+  var did=act.getAttribute('data-id')||'',dpid=act.getAttribute('data-pid')||'',dcid=act.getAttribute('data-cid')||'';
+  var doid=act.getAttribute('data-oid')||'',dsid=act.getAttribute('data-sid')||'',dpanel=act.getAttribute('data-panel')||'',didx=act.getAttribute('data-idx')||'';
+
+  if(a==='adm-nav'){var nm={dashboard:'admin',products:'admin-products',categories:'admin-categories',orders:'admin-orders',comments:'admin-comments',support:'admin-support',banners:'admin-banners',users:'admin-users'};nav(nm[dpanel]||'admin');return}
+
+  if(a==='add-cart'){var ap=null;(L.get('products')||[]).forEach(function(x){if(x.id===did)ap=x});var ex=null;S.cart.forEach(function(x){if(x.pid===did)ex=x});var cq=ex?ex.qty:0;if(ap&&cq+1>ap.stock){toast('موجودی کافی نیست','error');return}if(ex)ex.qty++;else S.cart.push({pid:did,qty:1});localStorage.setItem('sk_cart',JSON.stringify(S.cart));toast('به سبد اضافه شد','success');render();return}
+  if(a==='cart-plus'){var pp=null;(L.get('products')||[]).forEach(function(x){if(x.id===dpid)pp=x});S.cart.forEach(function(x){if(x.pid===dpid){if(pp&&x.qty+1>pp.stock){toast('موجودی کافی نیست','error');return}x.qty++}});localStorage.setItem('sk_cart',JSON.stringify(S.cart));render();return}
+  if(a==='cart-minus'){var nc=[];S.cart.forEach(function(x){if(x.pid===dpid){if(x.qty>1){x.qty--;nc.push(x)}}else nc.push(x)});S.cart=nc;localStorage.setItem('sk_cart',JSON.stringify(S.cart));render();return}
+  if(a==='cart-remove'){S.cart=S.cart.filter(function(x){return x.pid!==dpid});localStorage.setItem('sk_cart',JSON.stringify(S.cart));render();return}
+
+  if(a==='confirm-pay'){
+    var nm=document.getElementById('pay-name').value.trim(),ph=document.getElementById('pay-phone').value.trim(),po=document.getElementById('pay-postal').value.trim(),ad=document.getElementById('pay-addr').value.trim();
+    if(!nm||!ph||!po||!ad){toast('همه فیلدها الزامی','error');return}
+    if(!window._upProof){toast('عکس رسید الزامی','error');return}
+    var cp=L.get('products')||[],ct=0;
+    for(var ci=0;ci<S.cart.length;ci++){var cpp=null;cp.forEach(function(x){if(x.id===S.cart[ci].pid)cpp=x});if(!cpp||S.cart[ci].qty>cpp.stock){toast('موجودی کافی نیست','error');return}ct+=cpp.price*S.cart[ci].qty}
+    var oi=[];S.cart.forEach(function(c){var cpp=null;cp.forEach(function(x){if(x.id===c.pid)cpp=x});oi.push({pid:c.pid,qty:c.qty,price:cpp.price})});
+    var ords=L.get('orders');
+    ords.push({id:uid(),userId:S.user.id,items:oi,total:ct,status:'pending',date:now(),customerName:nm,customerPhone:ph,customerPostal:po,customerAddress:ad,paymentProof:window._upProof,adminMsgs:[],hiddenFromAdmin:false,hiddenFromUser:false});
+    L.set('orders',ords);S.cart=[];localStorage.setItem('sk_cart','[]');window._upProof=null;
+    toast('سفارش ثبت شد!','success');nav('orders');return;
+  }
+
+  if(a==='add-cmt'){if(!S.user){toast('وارد شوید','error');return}var ct=document.getElementById('cmt-text').value.trim();if(!ct){toast('نظر را بنویسید','error');return}var cms=L.get('comments');cms.push({id:uid(),userId:S.user.id,username:S.user.username,productId:dpid,text:ct,featured:false,approved:true,date:now()});L.set('comments',cms);toast('نظر ثبت شد','success');nav('product',dpid);return}
+  if(a==='toggle-ft'){var ac=L.get('comments');ac.forEach(function(c){if(c.id===dcid)c.featured=!c.featured});L.set('comments',ac);render();return}
+  if(a==='del-cmt'){L.set('comments',L.get('comments').filter(function(c){return c.id!==dcid}));toast('حذف شد','info');render();return}
+
+  if(a==='send-sup'){var st=document.getElementById('sup-msg').value.trim();if(!st)return;var ss=L.get('supports'),cv=null;ss.forEach(function(s){if(s.userId===S.user.id&&!s.hiddenFromUser)cv=s});if(!cv){cv={id:uid(),userId:S.user.id,username:S.user.username,messages:[],date:now(),hiddenFromAdmin:false,hiddenFromUser:false};ss.push(cv)}cv.messages.push({sender:'user',text:st,date:now()});L.set('supports',ss);render();return}
+  if(a==='open-sup'){S.view='admin-support-conv';S.vd=dsid;render();return}
+  if(a==='adm-reply'){var rt=document.getElementById('adm-reply').value.trim();if(!rt)return;var sr=L.get('supports');sr.forEach(function(s){if(s.id===dsid)s.messages.push({sender:'admin',text:rt,date:now()})});L.set('supports',sr);render();return}
+  if(a==='hide-sup'){var sh=L.get('supports');sh.forEach(function(s){if(s.id===dsid)s.hiddenFromAdmin=true});L.set('supports',sh);toast('حذف شد','info');nav('admin-support');return}
+
+  if(a==='adm-add-prod'){window._stagedImgs=[];nav('admin-add-product');return}
+  if(a==='add-spec'){var bx=document.getElementById('specs-box');if(bx){var d=document.createElement('div');d.className='fr';d.style.marginBottom='7px';d.innerHTML='<input type="text" class="fi spec-k" placeholder="عنوان"><div style="display:flex;gap:5px"><input type="text" class="fi spec-v" placeholder="مقدار" style="flex:1"><button class="btn btn-sm btn-d" onclick="this.parentElement.parentElement.remove()" type="button">✕</button></div>';bx.appendChild(d)}return}
+  if(a==='rm-spec'){var sr2=document.querySelector('[data-si="'+didx+'"]');if(sr2)sr2.remove();return}
+  if(a==='add-img-url'){var iu=document.getElementById('p-img-url').value.trim();if(!iu){toast('آدرس را وارد کنید','error');return}if(!window._stagedImgs)window._stagedImgs=[];window._stagedImgs.push(iu);document.getElementById('p-img-url').value='';renderImgG();toast('اضافه شد','success');return}
+
+  if(a==='save-prod'){var pn=document.getElementById('p-name').value.trim(),pd=document.getElementById('p-desc').value.trim(),ppr=parseInt(document.getElementById('p-price').value),pst=parseInt(document.getElementById('p-stock').value)||0,pca=document.getElementById('p-cat').value;if(!pn||!ppr){toast('نام و قیمت الزامی','error');return}var sp=[];document.querySelectorAll('#specs-box .fr').forEach(function(r){var k=r.querySelector('.spec-k').value.trim(),v=r.querySelector('.spec-v').value.trim();if(k&&v)sp.push({key:k,value:v})});var prds=L.get('products');prds.push({id:uid(),name:pn,description:pd,price:ppr,stock:pst,category:pca,images:window._stagedImgs||[],specs:sp,createdAt:now()});L.set('products',prds);window._stagedImgs=[];toast('محصول اضافه شد','success');nav('admin-products');return}
+
+  if(a==='edit-prod'){window._stagedImgs=[];(L.get('products')||[]).forEach(function(x){if(x.id===did)window._stagedImgs=getPImgs(x).slice()});nav('admin-edit-product',did);return}
+  if(a==='update-prod'){var epid=document.getElementById('edit-pid').value,prds2=L.get('products'),tp=null;prds2.forEach(function(x){if(x.id===epid)tp=x});if(!tp)return;var en=document.getElementById('p-name').value.trim(),ed=document.getElementById('p-desc').value.trim(),epr=parseInt(document.getElementById('p-price').value),est=parseInt(document.getElementById('p-stock').value)||0,eca=document.getElementById('p-cat').value;if(!en||!epr){toast('نام و قیمت الزامی','error');return}tp.name=en;tp.description=ed;tp.price=epr;tp.stock=est;tp.category=eca;tp.images=window._stagedImgs||[];var es=[];document.querySelectorAll('#specs-box .fr').forEach(function(r){var k=r.querySelector('.spec-k').value.trim(),v=r.querySelector('.spec-v').value.trim();if(k&&v)es.push({key:k,value:v})});tp.specs=es;L.set('products',prds2);window._stagedImgs=[];toast('بروزرسانی شد','success');nav('admin-products');return}
+  if(a==='del-prod'){if(!confirm('حذف شود؟'))return;var dp=[];(L.get('products')||[]).forEach(function(p){if(p.id!==did)dp.push(p)});L.set('products',dp);toast('حذف شد','success');render();return}
+
+  if(a==='add-cat'){var cn=document.getElementById('new-cat-name').value.trim(),ci=document.getElementById('new-cat-icon').value.trim()||'🧦';if(!cn){toast('نام را وارد کنید','error');return}var cs=L.get('categories');cs.push({id:uid(),name:cn,icon:ci});L.set('categories',cs);toast('اضافه شد','success');render();return}
+  if(a==='del-cat'){if(!confirm('حذف شود؟'))return;var dc=[];(L.get('categories')||[]).forEach(function(c){if(c.id!==did)dc.push(c)});L.set('categories',dc);toast('حذف شد','success');render();return}
+
+  if(a==='open-order'){nav('admin-order-detail',doid);return}
+  if(a==='confirm-ord'){var cm=document.getElementById('adm-ord-msg').value.trim(),o3=L.get('orders'),t3=null;o3.forEach(function(x){if(x.id===doid)t3=x});if(!t3)return;var ap3=L.get('products');t3.items.forEach(function(it){ap3.forEach(function(p){if(p.id===it.pid)p.stock=Math.max(0,p.stock-it.qty)})});L.set('products',ap3);t3.status='confirmed';if(!t3.adminMsgs)t3.adminMsgs=[];t3.adminMsgs.push({text:cm||'سفارش تأیید شد.',date:now(),type:'delivery'});L.set('orders',o3);toast('تأیید شد','success');render();return}
+  if(a==='reject-ord'){var rm=document.getElementById('adm-ord-msg').value.trim();if(!rm){toast('دلیل رد را بنویسید','error');return}var o4=L.get('orders');o4.forEach(function(x){if(x.id===doid){x.status='rejected';if(!x.adminMsgs)x.adminMsgs=[];x.adminMsgs.push({text:rm,date:now(),type:'reject'})}});L.set('orders',o4);toast('رد شد','info');render();return}
+  if(a==='send-ord-msg'){var om=document.getElementById('adm-ord-msg').value.trim();if(!om){toast('پیامی بنویسید','error');return}var o5=L.get('orders');o5.forEach(function(x){if(x.id===doid){if(!x.adminMsgs)x.adminMsgs=[];x.adminMsgs.push({text:om,date:now(),type:'general'})}});L.set('orders',o5);toast('ارسال شد','success');render();return}
+  if(a==='set-ship'){var o6=L.get('orders');o6.forEach(function(x){if(x.id===doid)x.status='shipped'});L.set('orders',o6);toast('ارسال شده','success');render();return}
+  if(a==='set-del'){var o7=L.get('orders');o7.forEach(function(x){if(x.id===doid)x.status='delivered'});L.set('orders',o7);toast('تحویل شده','success');render();return}
+  if(a==='hide-ord'){var o8=L.get('orders');o8.forEach(function(x){if(x.id===doid)x.hiddenFromAdmin=true});L.set('orders',o8);toast('حذف شد','info');nav('admin-orders');return}
+
+  if(a==='adm-add-banner'){window._upBanImg=null;nav('admin-add-banner');return}
+  if(a==='save-banner'){var bn=document.getElementById('b-name').value.trim(),bc=document.getElementById('b-content').value.trim(),bi=document.getElementById('b-img-url').value.trim(),ba=document.getElementById('b-active').checked;if(!bn){toast('نام الزامی','error');return}var bimg=window._upBanImg||bi||'';var bns=L.get('banners');bns.push({id:uid(),name:bn,image:bimg,content:bc,active:ba,createdAt:now()});L.set('banners',bns);window._upBanImg=null;toast('بنر اضافه شد','success');nav('admin-banners');return}
+  if(a==='edit-banner'){window._upBanImg=null;nav('admin-edit-banner',did);return}
+  if(a==='update-banner'){var ub=document.getElementById('edit-bid').value,bns2=L.get('banners'),tb=null;bns2.forEach(function(x){if(x.id===ub)tb=x});if(!tb)return;tb.name=document.getElementById('b-name').value.trim();tb.content=document.getElementById('b-content').value.trim();tb.active=document.getElementById('b-active').checked;var ubi=document.getElementById('b-img-url').value.trim();if(window._upBanImg)tb.image=window._upBanImg;else if(ubi)tb.image=ubi;L.set('banners',bns2);window._upBanImg=null;toast('بروزرسانی شد','success');nav('admin-banners');return}
+  if(a==='del-banner'){if(!confirm('حذف شود؟'))return;var db2=[];(L.get('banners')||[]).forEach(function(b){if(b.id!==did)db2.push(b)});L.set('banners',db2);toast('حذف شد','success');render();return}
+});
+
+/* ═══════════════════════════════════════════════════════
+   شروع
+   ═══════════════════════════════════════════════════════ */
+L.init();
+syncServer().then(function(){
+  L.init();
+  document.getElementById('loading').style.display='none';
+  if(S.user){
+    var us=L.get('users')||[],fn=null;
+    us.forEach(function(u){if(u.id===S.user.id)fn=u});
+    if(fn){S.user=fn;localStorage.setItem('sk_user',JSON.stringify(fn));nav('home')}
+    else{S.user=null;localStorage.removeItem('sk_user');nav('auth')}
+  }else nav('auth');
+}).catch(function(){
+  document.getElementById('loading').style.display='none';
+  if(S.user){nav('home')}else{nav('auth')}
+});
+</script>
+</body>
+</html>
